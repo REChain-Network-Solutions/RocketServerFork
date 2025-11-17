@@ -106,6 +106,27 @@ export type HomeserverEventSignatures = {
 	'homeserver.matrix.membership': {
 		event_id: EventID;
 		event: PduForType<'m.room.member'>;
+		room_id: string;
+		sender: string;
+		state_key: string;
+		origin_server_ts: number;
+		content: {
+			membership: Membership;
+			displayname?: string;
+			avatar_url?: string;
+			reason?: string;
+			is_direct?: boolean;
+		};
+		stripped_state?: PduForType<
+			| 'm.room.create'
+			| 'm.room.name'
+			| 'm.room.avatar'
+			| 'm.room.topic'
+			| 'm.room.join_rules'
+			| 'm.room.canonical_alias'
+			| 'm.room.encryption'
+			| 'm.room.member'
+		>[];
 	};
 	'homeserver.matrix.room.name': {
 		event_id: EventID;
