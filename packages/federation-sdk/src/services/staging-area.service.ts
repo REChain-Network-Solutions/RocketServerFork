@@ -310,6 +310,12 @@ export class StagingAreaService {
 				this.eventEmitterService.emit('homeserver.matrix.membership', {
 					event_id: eventId,
 					event: event.event,
+					room_id: roomId,
+					sender: event.event.sender,
+					state_key: event.event.state_key,
+					origin_server_ts: event.event.origin_server_ts,
+					content: event.event.content,
+					stripped_state: event.event.unsigned?.invite_room_state,
 				});
 				break;
 			}

@@ -73,6 +73,11 @@ export class SendJoinService {
 		this.emitterService.emit('homeserver.matrix.membership', {
 			event_id: eventId,
 			event: signedJoinEvent.event,
+			room_id: roomId,
+			sender: signedJoinEvent.sender,
+			state_key: signedJoinEvent.stateKey ?? '',
+			origin_server_ts: signedJoinEvent.originServerTs,
+			content: signedJoinEvent.getContent(),
 		});
 
 		return {
