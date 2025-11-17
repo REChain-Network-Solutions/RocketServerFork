@@ -883,6 +883,11 @@ export class RoomService {
 			this.eventEmitterService.emit('homeserver.matrix.membership', {
 				event_id: membershipEvent.eventId,
 				event: membershipEvent.event,
+				room_id: roomId,
+				sender: membershipEvent.sender,
+				state_key: membershipEvent.stateKey ?? '',
+				origin_server_ts: membershipEvent.originServerTs,
+				content: membershipEvent.getContent(),
 			});
 
 			if (membershipEvent.rejected) {
