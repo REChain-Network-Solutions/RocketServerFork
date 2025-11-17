@@ -158,7 +158,6 @@ export class InviteService {
 			| 'm.room.join_rules'
 			| 'm.room.canonical_alias'
 			| 'm.room.encryption'
-			| 'm.room.member'
 		>[],
 	): Promise<void> {
 		const isRoomNonPrivate = strippedStateEvents.some(
@@ -198,7 +197,6 @@ export class InviteService {
 			| 'm.room.join_rules'
 			| 'm.room.canonical_alias'
 			| 'm.room.encryption'
-			| 'm.room.member'
 		>[],
 	) {
 		// SPEC: when a user invites another user on a different homeserver, a request to that homeserver to have the event signed and verified must be made
